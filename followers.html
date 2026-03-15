@@ -1,0 +1,353 @@
+<!-- followers.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Followers</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/social.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 👥 FOLLOWERS SECTION -->
+<section class="social-page">
+    <div class="social-header">
+        <h1 class="gradient-text">👥 Followers</h1>
+        <p>Manage your connections</p>
+    </div>
+    
+    <!-- Tabs -->
+    <div class="social-tabs">
+        <button class="tab-btn active" onclick="showTab('followers')">
+            <i class="fas fa-users"></i> Followers <span class="count" id="followersCount">1,234</span>
+        </button>
+        <button class="tab-btn" onclick="showTab('following')">
+            <i class="fas fa-user-check"></i> Following <span class="count" id="followingCount">567</span>
+        </button>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search followers..." onkeyup="searchUsers()">
+    </div>
+    
+    <!-- Followers Tab -->
+    <div class="tab-content active" id="followersTab">
+        <div class="users-grid" id="followersList">
+            <!-- Follower 1 -->
+            <div class="user-card">
+                <div class="user-avatar">
+                    <div class="avatar-placeholder">👑</div>
+                </div>
+                <div class="user-info">
+                    <h3>@memeKing</h3>
+                    <p class="user-bio">Meme Legend • 50K wins</p>
+                    <div class="user-stats">
+                        <span><i class="fas fa-trophy"></i> 50K</span>
+                        <span><i class="fas fa-users"></i> 12K followers</span>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-follow following" onclick="toggleFollow(this)">
+                        <i class="fas fa-check"></i> Following
+                    </button>
+                    <button class="btn-message" onclick="messageUser('@memeKing')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Follower 2 -->
+            <div class="user-card">
+                <div class="user-avatar">
+                    <div class="avatar-placeholder">👸</div>
+                </div>
+                <div class="user-info">
+                    <h3>@roastQueen</h3>
+                    <p class="user-bio">Roast Master • 45K wins</p>
+                    <div class="user-stats">
+                        <span><i class="fas fa-trophy"></i> 45K</span>
+                        <span><i class="fas fa-users"></i> 8K followers</span>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-follow" onclick="toggleFollow(this)">
+                        <i class="fas fa-plus"></i> Follow Back
+                    </button>
+                    <button class="btn-message" onclick="messageUser('@roastQueen')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Follower 3 -->
+            <div class="user-card">
+                <div class="user-avatar">
+                    <div class="avatar-placeholder">🧔</div>
+                </div>
+                <div class="user-info">
+                    <h3>@comicBaba</h3>
+                    <p class="user-bio">Comic Genius • 40K wins</p>
+                    <div class="user-stats">
+                        <span><i class="fas fa-trophy"></i> 40K</span>
+                        <span><i class="fas fa-users"></i> 6K followers</span>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-follow" onclick="toggleFollow(this)">
+                        <i class="fas fa-plus"></i> Follow Back
+                    </button>
+                    <button class="btn-message" onclick="messageUser('@comicBaba')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Follower 4 -->
+            <div class="user-card">
+                <div class="user-avatar">
+                    <div class="avatar-placeholder">😂</div>
+                </div>
+                <div class="user-info">
+                    <h3>@laughRiot</h3>
+                    <p class="user-bio">Funny Bones • 35K wins</p>
+                    <div class="user-stats">
+                        <span><i class="fas fa-trophy"></i> 35K</span>
+                        <span><i class="fas fa-users"></i> 4K followers</span>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-follow following" onclick="toggleFollow(this)">
+                        <i class="fas fa-check"></i> Following
+                    </button>
+                    <button class="btn-message" onclick="messageUser('@laughRiot')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Follower 5 -->
+            <div class="user-card">
+                <div class="user-avatar">
+                    <div class="avatar-placeholder">👨‍⚕️</div>
+                </div>
+                <div class="user-info">
+                    <h3>@memeDoctor</h3>
+                    <p class="user-bio">Meme Healer • 32K wins</p>
+                    <div class="user-stats">
+                        <span><i class="fas fa-trophy"></i> 32K</span>
+                        <span><i class="fas fa-users"></i> 3K followers</span>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-follow" onclick="toggleFollow(this)">
+                        <i class="fas fa-plus"></i> Follow Back
+                    </button>
+                    <button class="btn-message" onclick="messageUser('@memeDoctor')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Following Tab -->
+    <div class="tab-content" id="followingTab">
+        <div class="users-grid" id="followingList">
+            <!-- Following 1 -->
+            <div class="user-card">
+                <div class="user-avatar">
+                    <div class="avatar-placeholder">🔥</div>
+                </div>
+                <div class="user-info">
+                    <h3>@roastMaster</h3>
+                    <p class="user-bio">Roast Specialist • 29K wins</p>
+                    <div class="user-stats">
+                        <span><i class="fas fa-trophy"></i> 29K</span>
+                        <span><i class="fas fa-users"></i> 2K followers</span>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-follow following" onclick="toggleFollow(this)">
+                        <i class="fas fa-check"></i> Following
+                    </button>
+                    <button class="btn-message" onclick="messageUser('@roastMaster')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Following 2 -->
+            <div class="user-card">
+                <div class="user-avatar">
+                    <div class="avatar-placeholder">🦴</div>
+                </div>
+                <div class="user-info">
+                    <h3>@funnyBone</h3>
+                    <p class="user-bio">Humor Expert • 26K wins</p>
+                    <div class="user-stats">
+                        <span><i class="fas fa-trophy"></i> 26K</span>
+                        <span><i class="fas fa-users"></i> 1.5K followers</span>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-follow following" onclick="toggleFollow(this)">
+                        <i class="fas fa-check"></i> Following
+                    </button>
+                    <button class="btn-message" onclick="messageUser('@funnyBone')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Following 3 -->
+            <div class="user-card">
+                <div class="user-avatar">
+                    <div class="avatar-placeholder">🏭</div>
+                </div>
+                <div class="user-info">
+                    <h3>@laughFactory</h3>
+                    <p class="user-bio">Meme Producer • 23K wins</p>
+                    <div class="user-stats">
+                        <span><i class="fas fa-trophy"></i> 23K</span>
+                        <span><i class="fas fa-users"></i> 1K followers</span>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-follow following" onclick="toggleFollow(this)">
+                        <i class="fas fa-check"></i> Following
+                    </button>
+                    <button class="btn-message" onclick="messageUser('@laughFactory')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load More -->
+    <div class="load-more">
+        <button class="btn-secondary" onclick="loadMore()">
+            Load More
+        </button>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    if (!auth.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    loadUserData();
+});
+
+function loadUserData() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('usernameDisplay').textContent = `@${user.username}`;
+    }
+}
+
+function showTab(tab) {
+    // Update tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Show content
+    document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+    });
+    
+    if (tab === 'followers') {
+        document.getElementById('followersTab').classList.add('active');
+    } else {
+        document.getElementById('followingTab').classList.add('active');
+    }
+}
+
+function toggleFollow(btn) {
+    if (btn.classList.contains('following')) {
+        btn.classList.remove('following');
+        btn.innerHTML = '<i class="fas fa-plus"></i> Follow';
+    } else {
+        btn.classList.add('following');
+        btn.innerHTML = '<i class="fas fa-check"></i> Following';
+    }
+}
+
+function messageUser(username) {
+    window.location.href = `messages.html?user=${username}`;
+}
+
+function searchUsers() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const userCards = document.querySelectorAll('.user-card');
+    
+    userCards.forEach(card => {
+        const username = card.querySelector('h3').textContent.toLowerCase();
+        if (username.includes(searchTerm)) {
+            card.style.display = 'flex';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+function loadMore() {
+    alert('Loading more users... (Backend se connect karna hai)');
+}
+
+function logout() {
+    auth.logout();
+}
+</script>
+
+</body>
+</html>
